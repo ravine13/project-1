@@ -16,17 +16,24 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f7f8f7' }, { media: '(prefers-color-scheme: dark)', color: '#111918' }],
+  colorScheme: 'dark',
+  themeColor: '#000000',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className={`${geistSans.variable} ${geistMono.variable} bg-background`} lang="en" suppressHydrationWarning>
+      <html className={`${geistSans.variable} ${geistMono.variable} dark bg-background`} lang="en" suppressHydrationWarning>
+      <head>
+        <script
+            dangerouslySetInnerHTML={{
+              __html: `try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}`,
+            }}
+        />
+      </head>
       <body className="font-sans antialiased">
-        <ThemeProvider><Header />{children}<Footer /></ThemeProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+      <ThemeProvider><Header />{children}<Footer /></ThemeProvider>
+      {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
-    </html>
+      </html>
   )
 }
