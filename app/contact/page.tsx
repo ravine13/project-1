@@ -24,7 +24,7 @@ export default function ContactPage() {
           {contacts.map(({ label, value, href, icon: Icon }) => <a className="contact-option" href={href} key={label} rel={href.startsWith('http') ? 'noreferrer' : undefined} target={href.startsWith('http') ? '_blank' : undefined}><span className="contact-option-icon"><Icon aria-hidden="true" size={19} /></span><span className="contact-option-copy"><span>{label}</span><strong>{value}</strong></span><ArrowUpRight aria-hidden="true" className="contact-option-arrow" size={17} /></a>)}
           <p className="contact-note">Usually reply within a couple of days.</p>
         </section>
-        <section className="form-panel"><div className="form-heading"><p className="eyebrow">OR SEND A NOTE</p><h2>Tell me what you’re building.</h2></div><ContactForm /></section>
+        <section className="form-panel"><div className="form-heading"><p className="eyebrow">OR SEND A NOTE</p><h2></h2></div><ContactForm /></section>
       </div>
     </main>
   )

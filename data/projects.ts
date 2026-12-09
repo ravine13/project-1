@@ -20,7 +20,7 @@ export const projects: PortfolioProject[] = [
     name: 'Waste Truck Kenya',
     summary: 'A smarter way to coordinate waste collection across Eldoret.',
     description:
-        'A full-stack notification system that helps a waste collection operation in Eldoret keep residents informed. Admins schedule pickups by zone, assign trucks with automatic conflict checking, and send personalized SMS and WhatsApp alerts to every resident in a zone in one click. Delivery status (sent, delivered, read, failed) is tracked through Meta webhooks and shown on a live dashboard. Rescheduling or cancelling a pickup automatically notifies residents, with duplicate-send protection, and overdue pickups are flagged so they can be completed or rescheduled quickly. Built with Spring Boot and Next.js, secured with JWT authentication and role-based access, and backed by a TiDB database.',
+        'A full-stack notification system that helps a waste collection operation in Eldoret keep residents informed. Admins schedule pickups by zone, assign trucks with automatic conflict checking, and send personalized WhatsApp alerts to every resident in a zone in one click. An SMS channel is built in, but it needs a paid SMS gateway, so the live demo uses WhatsApp. Because WhatsApp only lets a business message people who have contacted it first, demo recipients need to message +254 771 917 778 before they can receive alerts. Delivery status (sent, delivered, read, failed) is tracked through Meta webhooks and shown on a live dashboard. Rescheduling or cancelling a pickup automatically notifies residents, with duplicate-send protection, and overdue pickups are flagged so they can be completed or rescheduled quickly. Built with Spring Boot and Next.js, secured with JWT authentication and role-based access, and backed by a TiDB database.',
     tags: ['Spring Boot', 'Next.js', 'TiDB', 'JWT', 'WhatsApp API'],
     image: '/waste-truck-dashboard.png',
     imageAlt: 'Waste Truck Kenya collection scheduling dashboard',
@@ -33,7 +33,7 @@ export const projects: PortfolioProject[] = [
     highlights: [
       'Zone-based collection scheduling',
       'Conflict-checked truck assignment, so a truck is never double-booked',
-      'One-click SMS and WhatsApp alerts to every resident in a zone',
+      'One-click WhatsApp alerts to every resident in a zone',
       'Delivery tracking through Meta webhooks (sent, delivered, read, failed)',
       'Automatic update and cancellation notices with duplicate-send protection',
       'Overdue pickup detection with one-click mark completed or reschedule',
