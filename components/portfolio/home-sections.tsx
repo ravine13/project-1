@@ -16,9 +16,9 @@ const skills = [
     { group: 'Data', list: ['SQL', 'MySQL / TiDB', 'Power BI', 'Excel'] },
 ]
 const education = [
-    { school: 'Zetech University', course: 'Diploma in Information Technology', year: 'Dec 2026' },
-    { school: 'Moringa School', course: 'Software Engineering', year: '2024' },
-    { school: 'ALX', course: 'Data Science', year: 'Dec 2026' },
+    { school: 'Zetech University', course: 'Diploma in Information Technology', year: 'Sept 2025-2026 Dec' },
+    { school: 'Moringa School', course: 'Software Engineering', year: 'August 2023 - April 2024' },
+    { school: 'ALX', course: 'Data Science', year: 'Jan 2024 -2025 Oct' },
 ]
 
 export function Hero() {
