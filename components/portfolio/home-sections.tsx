@@ -34,7 +34,6 @@ export function Hero() {
                     <a className="button button-outline" href="/Derick-Kuria-CV.pdf" download>Download CV <Download aria-hidden="true" size={16} /></a>
                 </div>
             </div>
-            <div className="hero-index"><span>BASED IN KENYA</span><span>AVAILABLE FOR SELECT PROJECTS</span></div>
         </section>
     )
 }
