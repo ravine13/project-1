@@ -16,9 +16,9 @@ const skills = [
     { group: 'Data', list: ['SQL', 'MySQL / TiDB', 'Power BI', 'Excel'] },
 ]
 const education = [
-    { school: 'Zetech University', course: 'Diploma in Information Technology', year: 'Sept 2025-2026 Dec' },
+    { school: 'Zetech University', course: 'Diploma in Information Technology', year: 'Sept 2025 - 2026 Dec' },
     { school: 'Moringa School', course: 'Software Engineering', year: 'August 2023 - April 2024' },
-    { school: 'ALX', course: 'Data Science', year: 'Jan 2024 -2025 Oct' },
+    { school: 'ALX', course: 'Data Science', year: 'Jan 2024 - 2025 Oct' },
 ]
 
 export function Hero() {
@@ -41,11 +41,13 @@ export function Hero() {
 export function ProjectsSection() {
     return (
         <section className="section section-border page-width" id="projects">
-            <div className="section-heading"><div><p className="eyebrow">SELECTED WORK <span className="eyebrow-divider">/</span> 2024—26</p><h2>Sample projects<span className="accent-text">.</span></h2></div><span className="section-count">03 PROJECTS</span></div>
+            <div className="section-heading"><div><p className="eyebrow">SELECTED WORK <span className="eyebrow-divider">/</span> 2024—26</p><h2>Sample projects<span className="accent-text">.</span></h2></div><span className="section-count">{String(projects.length).padStart(2, '0')} PROJECTS</span></div>
             <div className="project-grid">
                 {projects.map((project) => (
                     <Link className="project-card" href={`/projects/${project.id}`} key={project.id}>
-                        <div className="project-image-wrap"><BrowserFrame label={project.name}><Image alt={project.imageAlt} className="project-image" fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" src={project.image} /></BrowserFrame><span className="project-open" aria-hidden="true"><ArrowUpRight size={19} /></span></div>
+                        {project.image && (
+                            <div className="project-image-wrap"><BrowserFrame label={project.name}><Image alt={project.imageAlt} className="project-image" fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" src={project.image} /></BrowserFrame><span className="project-open" aria-hidden="true"><ArrowUpRight size={19} /></span></div>
+                        )}
                         <div className="project-card-meta"><span>{project.number} <span className="eyebrow-divider">/</span> CASE STUDY</span><ArrowUpRight aria-hidden="true" size={15} /></div>
                         <h3>{project.name}</h3><p className="project-summary">{project.summary}</p>
                         <div className="tag-list">{project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div>

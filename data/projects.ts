@@ -1,3 +1,5 @@
+export type SetupStep = { title: string; body?: string; code?: string }
+
 export type PortfolioProject = {
   id: string
   number: string
@@ -5,12 +7,13 @@ export type PortfolioProject = {
   summary: string
   description: string
   tags: string[]
-  image: string
+  image: string // leave empty ('') for projects with no screenshots
   imageAlt: string
   screenshots: { src: string; alt: string; caption: string }[]
-  demoUrl: string
+  demoUrl: string // leave empty ('') when there is no live demo
   githubUrl: string
   highlights: string[]
+  setup?: SetupStep[]
 }
 
 export const projects: PortfolioProject[] = [
@@ -41,49 +44,61 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
-    id: 'market-view',
-    number: '02',
-    name: 'Market View',
-    summary: 'Turning market signals into clearer buy-or-sell decisions.',
-    description:
-        'A stock market analysis tool that helps users make sense of complex financial data and decide which stocks to buy or sell. Market View brings meaningful analysis into a straightforward experience: a watchlist of tracked tickers, company fundamentals with valuation data and earnings charts, and a dashboard that lets people explore signals and compare opportunities with more confidence. The backend is built with Python and Flask.',
-    tags: ['Python', 'Flask', 'Data Analysis'],
-    image: '/market-view-dashboard.png',
-    imageAlt: 'Market View stock analysis dashboard and chart',
-    screenshots: [
-      { src: '/market-view-watchlist.png', alt: 'Stock watchlist with ticker prices and company summaries', caption: 'A readable market watchlist' },
-      { src: '/market-view-fundamentals.png', alt: 'Stock fundamentals with valuation data and earnings chart', caption: 'Company fundamentals at a glance' },
-    ],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/ravine13',
-    highlights: [
-      'Watchlist of tracked stocks with prices and company summaries',
-      'Company fundamentals with valuation data and earnings charts',
-      'Data-led support for buy-or-sell decisions',
-      'Responsive dashboard experience',
-    ],
-  },
-  {
     id: 'registry',
-    number: '03',
+    number: '02',
     name: 'Registry',
-    summary: 'A Java SOAP API for structured, dependable data exchange.',
+    summary: 'A Java SOAP service for managing contacts, run locally on Tomcat.',
     description:
-        'A SOAP API project built with Java. Registry demonstrates a structured approach to service contracts and XML-based communication, with predictable request and response patterns that make systems easier to integrate. It includes a developer interface for composing SOAP requests against the service and inspecting formatted XML responses, with request status and timing.',
-    tags: ['Java', 'SOAP', 'XML'],
-    image: '/registry-api-dashboard.png',
-    imageAlt: 'Registry developer interface showing a SOAP request and XML response',
-    screenshots: [
-      { src: '/registry-api-requests.png', alt: 'SOAP request builder with XML editor and service documentation', caption: 'Compose structured service requests' },
-      { src: '/registry-api-response.png', alt: 'Formatted SOAP XML response with request status and timing', caption: 'Inspect clear, predictable responses' },
-    ],
-    demoUrl: '#',
-    githubUrl: 'https://github.com/ravine13',
+        'A SOAP API project built with Java for managing a contact registry. Contacts are stored in a MySQL database, and the schema includes masked name and phone fields and a hashed phone number alongside the original details. The service is built with Maven, runs on Apache Tomcat, and is run locally rather than hosted, so there is no live demo. It uses Java 8 for SOAP API compatibility. The steps below show how to set it up and run it yourself.',
+    tags: ['Java', 'SOAP', 'MySQL', 'Maven', 'Tomcat'],
+    image: '',
+    imageAlt: '',
+    screenshots: [],
+    demoUrl: '',
+    githubUrl: 'https://github.com/ravine13/Registry',
     highlights: [
-      'SOAP service endpoints built in Java',
+      'SOAP service built with Java 8 and Maven',
+      'Contact records stored in MySQL',
+      'Masked and hashed fields for names and phone numbers',
+      'Runs on Apache Tomcat',
       'Structured XML request and response messaging',
-      'Clear API contract design',
-      'Request builder and response viewer for testing',
+    ],
+    setup: [
+      {
+        title: 'Requirements',
+        body: 'Install JDK 8 (needed for SOAP API compatibility), Apache Maven to build the project, Apache Tomcat or another servlet container, and a MySQL database.',
+      },
+      {
+        title: 'Create the database',
+        body: 'Create a MySQL database named contacts_db (or any name you prefer), then run this script to create the contacts table.',
+        code: `CREATE TABLE contacts (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(255) NOT NULL,
+    phone_number VARCHAR(50) NOT NULL,
+    email VARCHAR(255),
+    id_number VARCHAR(50),
+    dob DATE,
+    gender VARCHAR(10),
+    organization VARCHAR(255),
+    masked_name VARCHAR(255),
+    masked_phone VARCHAR(255),
+    hashed_phone VARCHAR(255)
+);`,
+      },
+      {
+        title: 'Configure the connection',
+        body: 'Update the database connection details in DBConnection.java, located in src/main/java/com/test/contactregistry2/config.',
+      },
+      {
+        title: 'Clone and build',
+        body: 'Clone the repository, move into the project folder that contains pom.xml, and build it with Maven.',
+        code: `git clone https://github.com/ravine13/Registry.git
+mvn clean package`,
+      },
+      {
+        title: 'Run it',
+        body: 'Make sure MySQL and Tomcat are both running and the build is deployed to Tomcat, then open http://localhost:8080/ContactRegistryApp in your browser.',
+      },
     ],
   },
 ]
